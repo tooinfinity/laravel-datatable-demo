@@ -1,28 +1,33 @@
-import * as CollapsiblePrimitive from "@radix-ui/react-collapsible"
+import {
+  Collapsible as CollapsiblePrimitive,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+} from "@ui-sdk/react/collapsible"
+import * as React from "react"
+
+import { cn } from "@/lib/utils"
 
 function Collapsible({
+  className,
   ...props
-}: React.ComponentProps<typeof CollapsiblePrimitive.Root>) {
-  return <CollapsiblePrimitive.Root data-slot="collapsible" {...props} />
-}
-
-function CollapsibleTrigger({
-  ...props
-}: React.ComponentProps<typeof CollapsiblePrimitive.CollapsibleTrigger>) {
+}: React.ComponentProps<typeof CollapsiblePrimitive>) {
   return (
-    <CollapsiblePrimitive.CollapsibleTrigger
-      data-slot="collapsible-trigger"
+    <CollapsiblePrimitive
+      data-slot="collapsible"
+      className={cn(className)}
       {...props}
     />
   )
 }
 
 function CollapsibleContent({
+  className,
   ...props
-}: React.ComponentProps<typeof CollapsiblePrimitive.CollapsibleContent>) {
+}: React.ComponentProps<typeof CollapsiblePanel>) {
   return (
-    <CollapsiblePrimitive.CollapsibleContent
+    <CollapsiblePanel
       data-slot="collapsible-content"
+      className={cn(className)}
       {...props}
     />
   )
