@@ -74,11 +74,13 @@ export default function UsersIndex() {
                                 }
                                 dataPropName="users"
                                 rowKey={(row) => String(row.id)}
-                                selection={{
-                                    selectAllLabel: 'Select all users',
-                                    selectRowLabel: (row) =>
-                                        `Select ${row.name}`,
-                                }}
+                                selection={
+                                    {
+                                        selectAllLabel: 'Select all users',
+                                        selectRowLabel: (row: UserRow) =>
+                                            `Select ${row.name}`,
+                                    } as any
+                                }
                                 bulkActions={handleBulkDelete}
                                 cells={{
                                     role: ({ getValue }) => {
