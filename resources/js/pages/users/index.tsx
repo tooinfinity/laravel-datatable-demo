@@ -1,5 +1,8 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
-import { DataTable, type DataTableResponse } from '@tooinfinity/laravel-datatable-react';
+import {
+    DataTable,
+    type DataTableResponse,
+} from '@tooinfinity/laravel-datatable-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -35,12 +38,16 @@ export default function UsersIndex() {
             variant="destructive"
             size="sm"
             onClick={() => {
-                router.post(bulk().url, {
-                    action: 'delete',
-                    selected: context.selectedIds,
-                }, {
-                    onSuccess: () => context.clearSelection(),
-                });
+                router.post(
+                    bulk().url,
+                    {
+                        action: 'delete',
+                        selected: context.selectedIds,
+                    },
+                    {
+                        onSuccess: () => context.clearSelection(),
+                    },
+                );
             }}
         >
             Delete {context.selectedCount} selected
@@ -62,28 +69,46 @@ export default function UsersIndex() {
                     <CardContent className="p-0">
                         <div className="datatable-users p-4">
                             <DataTable
-                                data={data as unknown as DataTableResponse<UserRow>}
+                                data={
+                                    data as unknown as DataTableResponse<UserRow>
+                                }
                                 dataPropName="users"
                                 rowKey={(row) => String(row.id)}
                                 selection={{
                                     selectAllLabel: 'Select all users',
-                                    selectRowLabel: (row) => `Select ${row.name}`,
+                                    selectRowLabel: (row) =>
+                                        `Select ${row.name}`,
                                 }}
                                 bulkActions={handleBulkDelete}
                                 cells={{
                                     role: ({ getValue }) => {
                                         const role = String(getValue());
                                         return (
-                                            <Badge variant={role === 'admin' ? 'destructive' : 'secondary'}>
-                                                {role.charAt(0).toUpperCase() + role.slice(1)}
+                                            <Badge
+                                                variant={
+                                                    role === 'admin'
+                                                        ? 'destructive'
+                                                        : 'secondary'
+                                                }
+                                            >
+                                                {role.charAt(0).toUpperCase() +
+                                                    role.slice(1)}
                                             </Badge>
                                         );
                                     },
                                     email_verified_at: ({ getValue }) => {
                                         const verified = getValue() !== null;
                                         return (
-                                            <Badge variant={verified ? 'default' : 'outline'}>
-                                                {verified ? 'Verified' : 'Unverified'}
+                                            <Badge
+                                                variant={
+                                                    verified
+                                                        ? 'default'
+                                                        : 'outline'
+                                                }
+                                            >
+                                                {verified
+                                                    ? 'Verified'
+                                                    : 'Unverified'}
                                             </Badge>
                                         );
                                     },
