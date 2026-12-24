@@ -32,11 +32,6 @@ type BulkActionContext = {
 export default function UsersIndex() {
     const { users: data } = usePage<PageProps>().props;
 
-    const selectionProps: any = {
-        selectAllLabel: 'Select all users',
-        selectRowLabel: (row: UserRow) => `Select ${row.name}`,
-    };
-
     const handleBulkDelete = (context: BulkActionContext) => (
         <Button
             type="button"
@@ -59,6 +54,16 @@ export default function UsersIndex() {
         </Button>
     );
 
+    const selectionProps: any = {
+        selectAllLabel: 'Select all users',
+        selectRowLabel: (row: UserRow) => `Select ${row.name}`,
+    };
+
+    const extraProps: any = {
+        selection: selectionProps,
+        bulkActions: handleBulkDelete,
+    };
+
     return (
         <>
             <Head title="Users" />
@@ -78,9 +83,8 @@ export default function UsersIndex() {
                                     data as unknown as DataTableResponse<UserRow>
                                 }
                                 dataPropName="users"
-                                rowKey={(row) => String(row.id)}
-                                {...{ selection: selectionProps }}
-                                bulkActions={handleBulkDelete}
+                                rowKey={(row: UserRow) => String(row.id)}
+                                {...extraProps}
                                 cells={{
                                     role: ({ getValue }) => {
                                         const role = String(getValue());
@@ -114,7 +118,7 @@ export default function UsersIndex() {
                                         );
                                     },
                                 }}
-                                actions={({ row }) => (
+                                actions={({ row }: { row: UserRow }) => (
                                     <Link
                                         href={`/users/${row.id}`}
                                         className="text-sm underline underline-offset-4"
