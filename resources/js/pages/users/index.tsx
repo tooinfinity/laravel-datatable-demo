@@ -32,6 +32,11 @@ type BulkActionContext = {
 export default function UsersIndex() {
     const { users: data } = usePage<PageProps>().props;
 
+    const selectionProps: any = {
+        selectAllLabel: 'Select all users',
+        selectRowLabel: (row: UserRow) => `Select ${row.name}`,
+    };
+
     const handleBulkDelete = (context: BulkActionContext) => (
         <Button
             type="button"
@@ -74,13 +79,7 @@ export default function UsersIndex() {
                                 }
                                 dataPropName="users"
                                 rowKey={(row) => String(row.id)}
-                                selection={
-                                    {
-                                        selectAllLabel: 'Select all users',
-                                        selectRowLabel: (row: UserRow) =>
-                                            `Select ${row.name}`,
-                                    } as any
-                                }
+                                {...{ selection: selectionProps }}
                                 bulkActions={handleBulkDelete}
                                 cells={{
                                     role: ({ getValue }) => {
