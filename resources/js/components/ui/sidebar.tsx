@@ -261,7 +261,7 @@ function SidebarTrigger({
       size="icon"
       className={cn("h-7 w-7", className)}
       onClick={(event) => {
-        onClick?.(event)
+        onClick?.(event, { source: "mouse" })
         toggleSidebar()
       }}
       {...props}
