@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7a41ec577715f83c858c11e055b1eed7",
+    "content-hash": "761b7299d5561d3f950d0391f15aa3df",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -7648,6 +7648,94 @@
             },
             "time": "2025-12-02T11:56:42+00:00",
             "published-time": "2025-12-11T21:29:16+00:00"
+        },
+        {
+            "name": "tooinfinity/laravel-datatable",
+            "version": "v1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/tooinfinity/laravel-datatable.git",
+                "reference": "63584d8c3911afc4dae2bb2d474bc59af2261404"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/tooinfinity/laravel-datatable/zipball/63584d8c3911afc4dae2bb2d474bc59af2261404",
+                "reference": "63584d8c3911afc4dae2bb2d474bc59af2261404",
+                "shasum": ""
+            },
+            "require": {
+                "illuminate/contracts": "^12.0||^13.0",
+                "illuminate/database": "^12.0||^13.0",
+                "illuminate/http": "^12.0||^13.0",
+                "illuminate/pagination": "^12.0||^13.0",
+                "illuminate/support": "^12.0||^13.0",
+                "php": "^8.3"
+            },
+            "require-dev": {
+                "brianium/paratest": "^7.20.0",
+                "larastan/larastan": "^3.9",
+                "laravel/pao": "^1.0",
+                "laravel/pint": "^1.29",
+                "orchestra/testbench": "^10.0||^11.0",
+                "pestphp/pest": "^4.6||^5.0",
+                "pestphp/pest-plugin-laravel": "^4.1||^5.0",
+                "pestphp/pest-plugin-type-coverage": "^4.0||^5.0",
+                "phpstan/extension-installer": "^1.4",
+                "rector/rector": "^2.6"
+            },
+            "suggest": {
+                "inertiajs/inertia-laravel": "Recommended for applications integrating this package with Inertia Laravel (version ^3.0)."
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "TooInfinity\\LaravelDataTable\\LaravelDataTableServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "TooInfinity\\LaravelDataTable\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "TouwfiQ Meghlaoui",
+                    "email": "touwfiqdev@gmail.com",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Server-side DataTables for Laravel + Inertia 3 with React, TanStack Table v9, and shadcn/ui",
+            "homepage": "https://github.com/tooinfinity/laravel-datatable",
+            "keywords": [
+                "datatable",
+                "datatables",
+                "inertia",
+                "inertiajs",
+                "laravel",
+                "laravel-datatable",
+                "react",
+                "server-side",
+                "tanstack-table",
+                "tooinfinity"
+            ],
+            "support": {
+                "issues": "https://github.com/tooinfinity/laravel-datatable/issues",
+                "source": "https://github.com/tooinfinity/laravel-datatable"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/tooinfinity",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-12-20T01:42:26+00:00",
+            "published-time": "2026-12-20T01:46:26+00:00"
         },
         {
             "name": "vlucas/phpdotenv",

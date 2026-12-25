@@ -1,20 +1,32 @@
-import * as NavigationMenuPrimitive from "@radix-ui/react-navigation-menu"
-import { cva } from "class-variance-authority"
+import {
+  NavigationMenu as NavigationMenuPrimitive,
+  NavigationMenuContent as NavigationMenuContentPrimitive,
+  NavigationMenuIndicator as NavigationMenuIndicatorPrimitive,
+  NavigationMenuItem as NavigationMenuItemPrimitive,
+  NavigationMenuLink as NavigationMenuLinkPrimitive,
+  NavigationMenuLinkIcon as NavigationMenuLinkIconPrimitive,
+  NavigationMenuList as NavigationMenuListPrimitive,
+  NavigationMenuTrigger as NavigationMenuTriggerPrimitive,
+  NavigationMenuViewport as NavigationMenuViewportPrimitive,
+} from "@ui-sdk/react/navigation-menu"
 import { ChevronDownIcon } from "lucide-react"
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
+type NavigationMenuProps = React.ComponentProps<
+  typeof NavigationMenuPrimitive
+> & {
+  viewport?: boolean
+}
+
 function NavigationMenu({
   className,
-  children,
   viewport = true,
   ...props
-}: React.ComponentProps<typeof NavigationMenuPrimitive.Root> & {
-  viewport?: boolean
-}) {
+}: NavigationMenuProps) {
   return (
-    <NavigationMenuPrimitive.Root
+    <NavigationMenuPrimitive
       data-slot="navigation-menu"
       data-viewport={viewport}
       className={cn(
@@ -23,18 +35,17 @@ function NavigationMenu({
       )}
       {...props}
     >
-      {children}
       {viewport && <NavigationMenuViewport />}
-    </NavigationMenuPrimitive.Root>
+    </NavigationMenuPrimitive>
   )
 }
 
 function NavigationMenuList({
   className,
   ...props
-}: React.ComponentProps<typeof NavigationMenuPrimitive.List>) {
+}: React.ComponentProps<typeof NavigationMenuListPrimitive>) {
   return (
-    <NavigationMenuPrimitive.List
+    <NavigationMenuListPrimitive
       data-slot="navigation-menu-list"
       className={cn(
         "group flex flex-1 list-none items-center justify-center gap-1",
@@ -48,9 +59,9 @@ function NavigationMenuList({
 function NavigationMenuItem({
   className,
   ...props
-}: React.ComponentProps<typeof NavigationMenuPrimitive.Item>) {
+}: React.ComponentProps<typeof NavigationMenuItemPrimitive>) {
   return (
-    <NavigationMenuPrimitive.Item
+    <NavigationMenuItemPrimitive
       data-slot="navigation-menu-item"
       className={cn("relative", className)}
       {...props}
@@ -58,36 +69,34 @@ function NavigationMenuItem({
   )
 }
 
-const navigationMenuTriggerStyle = cva(
+const navigationMenuTriggerStyle = cn(
   "group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none disabled:opacity-50 data-[active=true]:bg-accent/50 data-[state=open]:bg-accent/50 data-[active=true]:text-accent-foreground ring-ring/10 dark:ring-ring/20 dark:outline-ring/40 outline-ring/50 transition-[color,box-shadow] focus-visible:ring-4 focus-visible:outline-1"
 )
 
 function NavigationMenuTrigger({
   className,
-  children,
   ...props
-}: React.ComponentProps<typeof NavigationMenuPrimitive.Trigger>) {
+}: React.ComponentProps<typeof NavigationMenuTriggerPrimitive>) {
   return (
-    <NavigationMenuPrimitive.Trigger
+    <NavigationMenuTriggerPrimitive
       data-slot="navigation-menu-trigger"
-      className={cn(navigationMenuTriggerStyle(), "group", className)}
+      className={cn(navigationMenuTriggerStyle, "group", className)}
       {...props}
     >
-      {children}{" "}
       <ChevronDownIcon
         className="relative top-[1px] ml-1 size-3 transition duration-300 group-data-[state=open]:rotate-180"
         aria-hidden="true"
       />
-    </NavigationMenuPrimitive.Trigger>
+    </NavigationMenuTriggerPrimitive>
   )
 }
 
 function NavigationMenuContent({
   className,
   ...props
-}: React.ComponentProps<typeof NavigationMenuPrimitive.Content>) {
+}: React.ComponentProps<typeof NavigationMenuContentPrimitive>) {
   return (
-    <NavigationMenuPrimitive.Content
+    <NavigationMenuContentPrimitive
       data-slot="navigation-menu-content"
       className={cn(
         "data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out data-[motion^=from-]:fade-in data-[motion^=to-]:fade-out data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 top-0 left-0 w-full p-2 pr-2.5 md:absolute md:w-auto",
@@ -102,14 +111,14 @@ function NavigationMenuContent({
 function NavigationMenuViewport({
   className,
   ...props
-}: React.ComponentProps<typeof NavigationMenuPrimitive.Viewport>) {
+}: React.ComponentProps<typeof NavigationMenuViewportPrimitive>) {
   return (
     <div
       className={cn(
         "absolute top-full left-0 isolate z-50 flex justify-center"
       )}
     >
-      <NavigationMenuPrimitive.Viewport
+      <NavigationMenuViewportPrimitive
         data-slot="navigation-menu-viewport"
         className={cn(
           "origin-top-center bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90 relative mt-1.5 h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-md border shadow md:w-[var(--radix-navigation-menu-viewport-width)]",
@@ -124,9 +133,9 @@ function NavigationMenuViewport({
 function NavigationMenuLink({
   className,
   ...props
-}: React.ComponentProps<typeof NavigationMenuPrimitive.Link>) {
+}: React.ComponentProps<typeof NavigationMenuLinkPrimitive>) {
   return (
-    <NavigationMenuPrimitive.Link
+    <NavigationMenuLinkPrimitive
       data-slot="navigation-menu-link"
       className={cn(
         "hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground data-[active=true]:bg-accent/50 data-[active=true]:text-accent-foreground ring-ring/10 dark:ring-ring/20 dark:outline-ring/40 outline-ring/50 [&_svg:not([class*='text-'])]:text-muted-foreground flex flex-col gap-1 rounded-sm p-2 text-sm transition-[color,box-shadow] focus-visible:ring-4 focus-visible:outline-1 [&_svg:not([class*='size-'])]:size-4",
@@ -140,9 +149,9 @@ function NavigationMenuLink({
 function NavigationMenuIndicator({
   className,
   ...props
-}: React.ComponentProps<typeof NavigationMenuPrimitive.Indicator>) {
+}: React.ComponentProps<typeof NavigationMenuIndicatorPrimitive>) {
   return (
-    <NavigationMenuPrimitive.Indicator
+    <NavigationMenuIndicatorPrimitive
       data-slot="navigation-menu-indicator"
       className={cn(
         "data-[state=visible]:animate-in data-[state=hidden]:animate-out data-[state=hidden]:fade-out data-[state=visible]:fade-in top-full z-[1] flex h-1.5 items-end justify-center overflow-hidden",
@@ -151,7 +160,7 @@ function NavigationMenuIndicator({
       {...props}
     >
       <div className="bg-border relative top-[60%] h-2 w-2 rotate-45 rounded-tl-sm shadow-md" />
-    </NavigationMenuPrimitive.Indicator>
+    </NavigationMenuIndicatorPrimitive>
   )
 }
 
