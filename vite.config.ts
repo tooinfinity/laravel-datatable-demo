@@ -24,14 +24,6 @@ export default defineConfig({
             formVariants: true,
         }),
     ]),
-    resolve: {
-        dedupe: [
-            'react',
-            'react-dom',
-            '@tanstack/react-table',
-            '@inertiajs/react',
-        ],
-    },
     server: {
         watch: {
             ignored: [

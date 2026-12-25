@@ -1,8 +1,4 @@
-import {
-  Avatar as AvatarPrimitive,
-  AvatarImage as AvatarImagePrimitive,
-  AvatarFallback as AvatarFallbackPrimitive,
-} from "@ui-sdk/react/avatar"
+import * as AvatarPrimitive from "@radix-ui/react-avatar"
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
@@ -10,9 +6,9 @@ import { cn } from "@/lib/utils"
 function Avatar({
   className,
   ...props
-}: React.ComponentProps<typeof AvatarPrimitive>) {
+}: React.ComponentProps<typeof AvatarPrimitive.Root>) {
   return (
-    <AvatarPrimitive
+    <AvatarPrimitive.Root
       data-slot="avatar"
       className={cn(
         "relative flex size-8 shrink-0 overflow-hidden rounded-full",
@@ -26,9 +22,9 @@ function Avatar({
 function AvatarImage({
   className,
   ...props
-}: React.ComponentProps<typeof AvatarImagePrimitive>) {
+}: React.ComponentProps<typeof AvatarPrimitive.Image>) {
   return (
-    <AvatarImagePrimitive
+    <AvatarPrimitive.Image
       data-slot="avatar-image"
       className={cn("aspect-square size-full", className)}
       {...props}
@@ -39,9 +35,9 @@ function AvatarImage({
 function AvatarFallback({
   className,
   ...props
-}: React.ComponentProps<typeof AvatarFallbackPrimitive>) {
+}: React.ComponentProps<typeof AvatarPrimitive.Fallback>) {
   return (
-    <AvatarFallbackPrimitive
+    <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
       className={cn(
         "bg-muted flex size-full items-center justify-center rounded-full",

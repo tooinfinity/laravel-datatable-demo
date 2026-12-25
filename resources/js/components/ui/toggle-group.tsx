@@ -1,34 +1,16 @@
-import { ToggleGroup as ToggleGroupPrimitive, Toggle as TogglePrimitive } from "@ui-sdk/react/toggle"
-import { cva, type VariantProps } from "class-variance-authority"
+import * as ToggleGroupPrimitive from "@radix-ui/react-toggle-group"
+import { type VariantProps } from "class-variance-authority"
 import * as React from "react"
 
-import { cn } from "@/lib/utils"
 import { toggleVariants } from "@/components/ui/toggle"
+import { cn } from "@/lib/utils"
 
-const toggleGroupVariants = cva(
-  "group/toggle-group flex items-center rounded-md data-[variant=outline]:shadow-xs",
-  {
-    variants: {
-      variant: {
-        default: "",
-        outline: "border border-input shadow-xs",
-      },
-      size: {
-        default: "",
-        sm: "",
-        lg: "",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
-  }
-)
-
-interface ToggleGroupProps
-  extends React.ComponentProps<typeof ToggleGroupPrimitive>,
-    VariantProps<typeof toggleGroupVariants> {}
+const ToggleGroupContext = React.createContext<
+  VariantProps<typeof toggleVariants>
+>({
+  size: "default",
+  variant: "default",
+})
 
 function ToggleGroup({
   className,
@@ -36,46 +18,54 @@ function ToggleGroup({
   size,
   children,
   ...props
-}: ToggleGroupProps) {
+}: React.ComponentProps<typeof ToggleGroupPrimitive.Root> &
+  VariantProps<typeof toggleVariants>) {
   return (
-    <ToggleGroupPrimitive
+    <ToggleGroupPrimitive.Root
       data-slot="toggle-group"
       data-variant={variant}
       data-size={size}
-      className={cn(toggleGroupVariants({ variant, size, className }))}
+      className={cn(
+        "group/toggle-group flex items-center rounded-md data-[variant=outline]:shadow-xs",
+        className
+      )}
       {...props}
     >
-      {children}
-    </ToggleGroupPrimitive>
+      <ToggleGroupContext.Provider value={{ variant, size }}>
+        {children}
+      </ToggleGroupContext.Provider>
+    </ToggleGroupPrimitive.Root>
   )
-}
-
-interface ToggleGroupItemProps
-  extends React.ComponentProps<typeof TogglePrimitive>,
-    VariantProps<typeof toggleVariants> {
-  value: string
 }
 
 function ToggleGroupItem({
   className,
+  children,
   variant,
   size,
-  value,
   ...props
-}: ToggleGroupItemProps) {
+}: React.ComponentProps<typeof ToggleGroupPrimitive.Item> &
+  VariantProps<typeof toggleVariants>) {
+  const context = React.useContext(ToggleGroupContext)
+
   return (
-    <TogglePrimitive
-      value={value}
+    <ToggleGroupPrimitive.Item
       data-slot="toggle-group-item"
-      data-variant={variant}
-      data-size={size}
+      data-variant={context.variant || variant}
+      data-size={context.size || size}
       className={cn(
-        toggleVariants({ variant, size, className }),
-        "min-w-0 shrink-0 rounded-none shadow-none focus:z-10 focus-visible:z-10 data-[variant=outline]:border-l-0 data-[variant=outline]:first:border-l"
+        toggleVariants({
+          variant: context.variant || variant,
+          size: context.size || size,
+        }),
+        "min-w-0 shrink-0 rounded-none shadow-none first:rounded-l-md last:rounded-r-md focus:z-10 focus-visible:z-10 data-[variant=outline]:border-l-0 data-[variant=outline]:first:border-l",
+        className
       )}
       {...props}
-    />
+    >
+      {children}
+    </ToggleGroupPrimitive.Item>
   )
 }
 
-export { ToggleGroup, ToggleGroupItem, toggleGroupVariants }
+export { ToggleGroup, ToggleGroupItem }
